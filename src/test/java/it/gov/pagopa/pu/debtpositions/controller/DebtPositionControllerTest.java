@@ -393,7 +393,7 @@ class DebtPositionControllerTest {
   void whenGetDebtPositionsByIngestionFlowFileIdThenOk() throws Exception {
     Long ingestionFlowFileId = 1L;
 
-    PagedDebtPositions expectedPagedDebtPositions = PagedDebtPositions.builder().size(1L).build();
+    PagedDebtPositions expectedPagedDebtPositions = PagedDebtPositions.builder().content(List.of()).size(1L).build();
     when(debtPositionService.getPagedDebtPositionsByIngestionFlowFileId(ingestionFlowFileId, null, Pageable.ofSize(1))).thenReturn(expectedPagedDebtPositions);
 
     MvcResult result = mockMvc.perform(

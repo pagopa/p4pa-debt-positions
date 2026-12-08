@@ -27,6 +27,11 @@ java {
   }
 }
 
+tasks.withType<JavaCompile>().configureEach {
+  options.encoding = "UTF-8"
+  options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))
+}
+
 configurations {
   compileOnly {
     extendsFrom(configurations.annotationProcessor.get())
@@ -271,10 +276,13 @@ openApiGenerate {
   )
   configOptions.set(
     mapOf(
+      "generateJsonIncludeAnnotations" to "true",
+      "generateJsonSetterNullsAnnotations" to "false",
       "dateLibrary" to "java8",
       "serializableModel" to "true",
       "requestMappingMode" to "api_interface",
       "useSpringBoot4" to "true",
+      "useJspecify" to "true",
       "useJackson3" to "true",
       "interfaceOnly" to "true",
       "useTags" to "true",
@@ -282,7 +290,7 @@ openApiGenerate {
       "generateConstructorWithAllArgs" to "true",
       "generatedConstructorWithRequiredArgs" to "true",
       "enumPropertyNaming" to "original",
-      "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
+      "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
 
@@ -314,6 +322,7 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
       "dateLibrary" to "java8",
       "serializableModel" to "true",
       "useSpringBoot4" to "true",
+      "useJspecify" to "true",
       "useJackson3" to "true",
       "useJakartaEe" to "true",
       "useOneOfInterfaces" to "true",
@@ -323,10 +332,12 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
       "generateConstructorWithAllArgs" to "true",
       "generatedConstructorWithRequiredArgs" to "true",
       "enumPropertyNaming" to "original",
-      "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
+      "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
   library.set("resttemplate")
+
+  workerIsolation.set("process")
 }
 
 tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
@@ -346,6 +357,7 @@ tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
       "dateLibrary" to "java8",
       "serializableModel" to "true",
       "useSpringBoot4" to "true",
+      "useJspecify" to "true",
       "useJackson3" to "true",
       "useJakartaEe" to "true",
       "useOneOfInterfaces" to "true",
@@ -355,10 +367,12 @@ tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
       "generateConstructorWithAllArgs" to "true",
       "generatedConstructorWithRequiredArgs" to "true",
       "enumPropertyNaming" to "original",
-      "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
+      "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
   library.set("resttemplate")
+
+  workerIsolation.set("process")
 }
 
 tasks.register<GenerateTask>("openApiGenerateWORKFLOWHUB") {
@@ -388,6 +402,7 @@ tasks.register<GenerateTask>("openApiGenerateWORKFLOWHUB") {
       "dateLibrary" to "java8",
       "serializableModel" to "true",
       "useSpringBoot4" to "true",
+      "useJspecify" to "true",
       "useJackson3" to "true",
       "useJakartaEe" to "true",
       "useOneOfInterfaces" to "true",
@@ -397,10 +412,12 @@ tasks.register<GenerateTask>("openApiGenerateWORKFLOWHUB") {
       "generateConstructorWithAllArgs" to "true",
       "generatedConstructorWithRequiredArgs" to "true",
       "enumPropertyNaming" to "original",
-      "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
+      "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
   library.set("resttemplate")
+
+  workerIsolation.set("process")
 }
 
 tasks.register<GenerateTask>("openApiGenerateCLASSIFICATION") {
@@ -413,6 +430,11 @@ tasks.register<GenerateTask>("openApiGenerateCLASSIFICATION") {
   invokerPackage.set("it.gov.pagopa.pu.classification.generated")
   apiPackage.set("it.gov.pagopa.pu.classification.client.generated")
   modelPackage.set("it.gov.pagopa.pu.classification.dto.generated")
+  typeMappings.set(
+    mapOf(
+      "LocalDateTime" to "java.time.LocalDateTime"
+    )
+  )
   configOptions.set(
     mapOf(
       "swaggerAnnotations" to "false",
@@ -420,6 +442,7 @@ tasks.register<GenerateTask>("openApiGenerateCLASSIFICATION") {
       "dateLibrary" to "java8",
       "serializableModel" to "true",
       "useSpringBoot4" to "true",
+      "useJspecify" to "true",
       "useJackson3" to "true",
       "useJakartaEe" to "true",
       "useOneOfInterfaces" to "true",
@@ -429,15 +452,12 @@ tasks.register<GenerateTask>("openApiGenerateCLASSIFICATION") {
       "generateConstructorWithAllArgs" to "true",
       "generatedConstructorWithRequiredArgs" to "true",
       "enumPropertyNaming" to "original",
-      "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
+      "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
   library.set("resttemplate")
-  typeMappings.set(
-    mapOf(
-      "LocalDateTime" to "java.time.LocalDateTime"
-    )
-  )
+
+  workerIsolation.set("process")
 }
 
 tasks.register<GenerateTask>("openApiGenerateMIGRATION") {
@@ -457,6 +477,7 @@ tasks.register<GenerateTask>("openApiGenerateMIGRATION") {
       "dateLibrary" to "java8",
       "serializableModel" to "true",
       "useSpringBoot4" to "true",
+      "useJspecify" to "true",
       "useJackson3" to "true",
       "useJakartaEe" to "true",
       "useOneOfInterfaces" to "true",
@@ -466,8 +487,10 @@ tasks.register<GenerateTask>("openApiGenerateMIGRATION") {
       "generateConstructorWithAllArgs" to "true",
       "generatedConstructorWithRequiredArgs" to "true",
       "enumPropertyNaming" to "original",
-      "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
+      "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
     )
   )
   library.set("resttemplate")
+
+  workerIsolation.set("process")
 }
