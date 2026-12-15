@@ -86,6 +86,7 @@ val jackson2DatabindVersion = "2.22.3"
 val snappyJavaVersion = "1.1.10.9"
 val batikVersion = "1.17"
 val commonsIoVersion = "2.14.0"
+val lz4JavaVersion = "1.11.4"
 
 dependencyManagement {
   imports {
@@ -120,6 +121,7 @@ dependencies {
   }
   implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
     exclude(group = "org.xerial.snappy", module = "snappy-java")
+      exclude(group = "at.yawk.lz4", module = "lz4-java")
   }
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
@@ -149,6 +151,7 @@ dependencies {
   implementation("org.apache.xmlgraphics:batik-bridge:$batikVersion")
   implementation("org.apache.xmlgraphics:batik-transcoder:$batikVersion")
   implementation("commons-io:commons-io:$commonsIoVersion")
+  implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
 
   compileOnly("org.projectlombok:lombok")
   annotationProcessor("org.projectlombok:lombok")
