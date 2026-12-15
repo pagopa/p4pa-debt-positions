@@ -72,7 +72,7 @@ val caffeineVersion = "3.3.1"
 val httpClientVersion = "5.6.6"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
-val lz4JavaVersion = "1.16.0"
+val kafkaClientVersion = "4.4.0"
 val openHtmlToPdfVersion = "1.0.10"
 val commonsLang3Version = "3.22.0"
 val itextVersion = "9.8.1"
@@ -80,7 +80,7 @@ val itextVersion = "9.8.1"
 // Downgrading in order to handle List of enums in SpringDataRest exposed queries (see https://github.com/spring-projects/spring-data-commons/issues/3502)
 val hibernateCoreVersion = "7.1.18.Final"
 
-val springCloudDepsVersion = "2025.1.3"
+val springCloudDepsVersion = "2026.0.0"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -108,21 +108,26 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-cache")
   implementation("com.github.ben-manes.caffeine:caffeine:$caffeineVersion")
   implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
-    exclude(group = "org.lz4", module = "lz4-java")
-      exclude(group = "org.xerial.snappy", module = "snappy-java")
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
-  implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
+  implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
+  implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")
+  implementation("io.github.springwolf:springwolf-web:$springWolfUiAsyncApiVersion")
+  implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
+  implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
+  implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
+    exclude(group = "org.xerial.snappy", module = "snappy-java")
+  }
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
     exclude(group = "org.apache.commons", module = "commons-lang3")
   }
   implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
-  implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
-    exclude(group = "org.lz4", module = "lz4-java")
-  }
-  implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")
-  implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
   implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
   implementation("org.mapstruct:mapstruct:$mapStructVersion")
   implementation("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
@@ -130,9 +135,6 @@ dependencies {
   implementation("org.apache.httpcomponents.client5:httpclient5:$httpClientVersion")
   implementation("org.apache.httpcomponents.core5:httpcore5-h2:$httpCoreVersion")
   implementation("org.apache.httpcomponents.core5:httpcore5:$httpCoreVersion")
-  implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
-    exclude(group = "org.lz4", module = "lz4-java")
-  }
   implementation("org.springframework.boot:spring-boot-starter-freemarker")
   implementation("com.openhtmltopdf:openhtmltopdf-pdfbox:$openHtmlToPdfVersion")
   implementation("com.openhtmltopdf:openhtmltopdf-svg-support:$openHtmlToPdfVersion") {
@@ -147,10 +149,10 @@ dependencies {
   // CVE Security dependencies
   implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
   implementation("org.xerial.snappy:snappy-java:$snappyJavaVersion")
-  implementation("org.apache.xmlgraphics:batik-svgrasterizer:${batikVersion}")
-  implementation("org.apache.xmlgraphics:batik-bridge:${batikVersion}")
-  implementation("org.apache.xmlgraphics:batik-transcoder:${batikVersion}")
-  implementation("commons-io:commons-io:${commonsIoVersion}")
+  implementation("org.apache.xmlgraphics:batik-svgrasterizer:$batikVersion")
+  implementation("org.apache.xmlgraphics:batik-bridge:$batikVersion")
+  implementation("org.apache.xmlgraphics:batik-transcoder:$batikVersion")
+  implementation("commons-io:commons-io:$commonsIoVersion")
 
   compileOnly("org.projectlombok:lombok")
   annotationProcessor("org.projectlombok:lombok")

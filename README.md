@@ -211,6 +211,10 @@ See [application.yml](src/main/resources/application.yml) for each configurable 
 ###### 📤 KAFKA PRODUCERS
 | ENV                                              | DESCRIPTION                                                        | DEFAULT                  |
 |--------------------------------------------------|--------------------------------------------------------------------|--------------------------|
+| KAFKA_AUDIT_TOPIC                     | Topic where to publish audit event                |         |
+| KAFKA_AUDIT_PRODUCER_SASL_JAAS_CONFIG | JAAS Config string used to perform authentication |         |
+| KAFKA_AUDIT_RETRIES                   | Max retries                                       | 180000  |
+| KAFKA_AUDIT_REQUEST_TIMEOUT_MS        | Request timeout (milliseconds)                    | 60000   |
 | KAFKA_TOPIC_PAYMENTS                             | Topic where to publish payment event                               | p4pa-payhub-payments-evh |
 | KAFKA_PAYMENTS_PRODUCER_SASL_JAAS_CONFIG         | JAAS Config string used to perform authentication                  |                          |
 | KAFKA_PAYMENTS_PRODUCER_CONNECTION_MAX_IDLE_TIME | Max producer idle time (milliseconds)                              | 180000                   |
@@ -221,6 +225,7 @@ See [application.yml](src/main/resources/application.yml) for each configurable 
 #### 💼 Business logic
 | ENV                                        | DESCRIPTION                                                          | DEFAULT                            |
 |--------------------------------------------|----------------------------------------------------------------------|------------------------------------|
+| ENABLE_KAFKA_AUDIT_APPENDER | If true, it will send audit data towards kafka topic ($KAFKA_AUDIT_TOPIC). | true |
 | DATA_EXPORT_MAX_TOTAL_ELEMENTS             | Maximum number of elements that could be exported                    | 100000                             |
 | DATA_EXPORT_MAX_MONTHS_INTERVAL            | Maximum number of months that could be exported                      | 6                                  |                                          
 | INSTALLMENT_PAID_VIEW_MAX_TOTAL_ELEMENTS   | Paid Installments: Maximum number of elements that could be exported | ${DATA_EXPORT_MAX_TOTAL_ELEMENTS}  |
