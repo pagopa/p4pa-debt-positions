@@ -2,8 +2,8 @@ package it.gov.pagopa.pu.debtpositions.event.producer;
 
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.debtpositions.event.producer.dto.PaymentEventDTO;
-import it.gov.pagopa.pu.debtpositions.util.UtilitiesTest;
-import it.gov.pagopa.pu.debtpositions.util.faker.DebtPositionFaker;
+import it.gov.pagopa.pu.debtpositions.utils.UtilitiesTest;
+import it.gov.pagopa.pu.debtpositions.utils.faker.DebtPositionFaker;
 import it.gov.pagopa.pu.workflowhub.dto.generated.PaymentEventType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;

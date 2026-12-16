@@ -14,7 +14,7 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static it.gov.pagopa.pu.debtpositions.util.faker.DebtPositionFaker.buildDebtPosition;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.DebtPositionFaker.buildDebtPosition;
 
 @ExtendWith(MockitoExtension.class)
 class DebtPositionDeleteServiceTest {

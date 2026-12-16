@@ -37,11 +37,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static it.gov.pagopa.pu.debtpositions.util.faker.DebtPositionFaker.buildDebtPositionDTO;
-import static it.gov.pagopa.pu.debtpositions.util.faker.InstallmentFaker.buildInstallmentDTO;
-import static it.gov.pagopa.pu.debtpositions.util.faker.ManageDebtPositionFaker.buildManageDebtPositionDTO;
-import static it.gov.pagopa.pu.debtpositions.util.faker.ManageDebtPositionFaker.buildManageUpdateInstallmentDTO;
-import static it.gov.pagopa.pu.debtpositions.util.faker.OrganizationFaker.buildOrganization;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.DebtPositionFaker.buildDebtPositionDTO;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.InstallmentFaker.buildInstallmentDTO;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.ManageDebtPositionFaker.buildManageDebtPositionDTO;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.ManageDebtPositionFaker.buildManageUpdateInstallmentDTO;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.OrganizationFaker.buildOrganization;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -353,7 +353,7 @@ class DebtPositionManageInstallmentsServiceImplTest {
   }
 
   @Test
-  void givenJsonProcessingErrorWhenManageUpdateThenServerErrorException() throws Exception {
+  void givenJsonProcessingErrorWhenManageUpdateThenServerErrorException() {
     Long debtPositionId = 1L;
     ManageDebtPositionDTO manageDebtPositionDTO = ManageDebtPositionDTO.builder()
       .debtPositionDescription("Desc")

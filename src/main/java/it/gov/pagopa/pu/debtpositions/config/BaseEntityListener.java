@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.debtpositions.config;
 
 import it.gov.pagopa.pu.debtpositions.model.BaseEntity;
-import it.gov.pagopa.pu.debtpositions.util.Utilities;
+import it.gov.pagopa.pu.debtpositions.utils.Utilities;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 

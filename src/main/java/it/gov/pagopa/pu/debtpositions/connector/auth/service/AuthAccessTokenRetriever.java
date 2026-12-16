@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.debtpositions.connector.auth.service;
 
 import it.gov.pagopa.pu.auth.dto.generated.AccessToken;
 import it.gov.pagopa.pu.debtpositions.connector.auth.client.AuthnClient;
-import it.gov.pagopa.pu.debtpositions.util.Constants;
+import it.gov.pagopa.pu.debtpositions.utils.Constants;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;

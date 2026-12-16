@@ -1,10 +1,9 @@
 package it.gov.pagopa.pu.debtpositions.config.rest;
 
 import it.gov.pagopa.pu.debtpositions.performancelogger.RestInvokePerformanceLogger;
-import it.gov.pagopa.pu.debtpositions.util.HttpUtils;
-import it.gov.pagopa.pu.debtpositions.util.SecurityUtils;
+import it.gov.pagopa.pu.debtpositions.utils.HttpUtils;
+import it.gov.pagopa.pu.debtpositions.utils.SecurityUtils;
 import jakarta.annotation.Nonnull;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.hc.client5.http.ssl.DefaultClientTlsStrategy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,7 +24,6 @@ import org.springframework.web.client.ResponseErrorHandler;
 import java.io.IOException;
 import java.net.URI;
 
-@Slf4j
 @Configuration(proxyBeanMethods = false)
 public class RestTemplateConfig {
 

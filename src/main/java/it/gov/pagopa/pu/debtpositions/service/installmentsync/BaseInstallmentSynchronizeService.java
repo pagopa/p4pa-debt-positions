@@ -3,9 +3,8 @@ package it.gov.pagopa.pu.debtpositions.service.installmentsync;
 import it.gov.pagopa.pu.debtpositions.dto.generated.*;
 import it.gov.pagopa.pu.debtpositions.exception.common.ConflictException;
 import it.gov.pagopa.pu.debtpositions.exception.common.NotFoundException;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.debtpositions.util.InstallmentUtils;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.stereotype.Service;
@@ -13,7 +12,6 @@ import org.springframework.stereotype.Service;
 import java.util.Objects;
 
 @Service
-@Slf4j
 public abstract class BaseInstallmentSynchronizeService {
 
   public Pair<PaymentOptionDTO, InstallmentDTO> findInstallment(DebtPositionDTO debtPositionDTO, InstallmentSynchronizeDTO installmentSynchronizeDTO) {

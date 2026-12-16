@@ -25,7 +25,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-import static it.gov.pagopa.pu.debtpositions.util.Constants.UPDATE_AUDIT_FIELDS_SPEL;
+import static it.gov.pagopa.pu.debtpositions.utils.Constants.UPDATE_AUDIT_FIELDS_SPEL;
 
 @RepositoryRestResource(path = "debt-positions")
 public interface DebtPositionRepository extends JpaRepository<DebtPosition, Long> {

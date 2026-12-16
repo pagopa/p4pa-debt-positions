@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.debtpositions.config;
 
-import it.gov.pagopa.pu.debtpositions.util.UtilitiesTest;
+import it.gov.pagopa.pu.debtpositions.utils.UtilitiesTest;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

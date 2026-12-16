@@ -5,7 +5,7 @@ import it.gov.pagopa.pu.debtpositions.enums.ReceiptOriginType;
 import it.gov.pagopa.pu.debtpositions.model.DebtPosition;
 import it.gov.pagopa.pu.debtpositions.model.InstallmentNoPII;
 import it.gov.pagopa.pu.debtpositions.model.PaymentOption;
-import it.gov.pagopa.pu.debtpositions.util.TestUtils;
+import it.gov.pagopa.pu.debtpositions.utils.TestUtils;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -18,7 +18,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 
 import java.util.*;
 
-import static it.gov.pagopa.pu.debtpositions.util.Constants.UNKNOWN_STATION_ID;
+import static it.gov.pagopa.pu.debtpositions.utils.Constants.UNKNOWN_STATION_ID;
 
 @ExtendWith(MockitoExtension.class)
 class ReceiptWithAdditionalInfoMapperTest {

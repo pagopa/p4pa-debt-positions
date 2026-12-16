@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.debtpositions.performancelogger;
 
-import it.gov.pagopa.pu.debtpositions.util.SecurityUtils;
-import it.gov.pagopa.pu.debtpositions.util.Utilities;
+import it.gov.pagopa.pu.debtpositions.utils.SecurityUtils;
+import it.gov.pagopa.pu.debtpositions.utils.Utilities;
 import jakarta.annotation.Nonnull;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;

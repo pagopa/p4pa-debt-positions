@@ -15,7 +15,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
-import static it.gov.pagopa.pu.debtpositions.util.faker.TaxonomyFaker.buildTaxonomy;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.TaxonomyFaker.buildTaxonomy;
 
 @ExtendWith(MockitoExtension.class)
 class TaxonomySearchClientTest {

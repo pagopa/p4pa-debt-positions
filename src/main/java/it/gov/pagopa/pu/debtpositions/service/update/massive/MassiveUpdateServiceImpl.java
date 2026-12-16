@@ -8,11 +8,10 @@ import it.gov.pagopa.pu.debtpositions.exception.common.NotFoundException;
 import it.gov.pagopa.pu.debtpositions.service.DebtPositionService;
 import it.gov.pagopa.pu.debtpositions.service.statusalign.DebtPositionHierarchyStatusAlignerService;
 import it.gov.pagopa.pu.debtpositions.service.sync.DebtPositionSyncService;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.debtpositions.util.InstallmentUtils;
-import it.gov.pagopa.pu.debtpositions.util.Utilities;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils;
+import it.gov.pagopa.pu.debtpositions.utils.Utilities;
 import it.gov.pagopa.pu.workflowhub.dto.generated.PaymentEventType;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +20,6 @@ import java.util.Objects;
 import java.util.Set;
 
 @Service
-@Slf4j
 public class MassiveUpdateServiceImpl implements MassiveUpdateService {
   private final DebtPositionService debtPositionService;
   private final DebtPositionHierarchyStatusAlignerService debtPositionHierarchyStatusAlignerService;

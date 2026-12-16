@@ -2,15 +2,15 @@ package it.gov.pagopa.pu.debtpositions.service;
 
 import it.gov.pagopa.pu.debtpositions.connector.organization.service.OrganizationService;
 import it.gov.pagopa.pu.debtpositions.connector.organization.service.TaxonomyService;
-import it.gov.pagopa.pu.debtpositions.util.CategoryUtils;
-import it.gov.pagopa.pu.debtpositions.util.SecurityUtils;
+import it.gov.pagopa.pu.debtpositions.utils.CategoryUtils;
+import it.gov.pagopa.pu.debtpositions.utils.SecurityUtils;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.organization.dto.generated.PagedModelTaxonomy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
-import static it.gov.pagopa.pu.debtpositions.util.CategoryUtils.getTaxonomyCodeFromCategory;
+import static it.gov.pagopa.pu.debtpositions.utils.CategoryUtils.getTaxonomyCodeFromCategory;
 
 
 @Service

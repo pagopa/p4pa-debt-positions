@@ -4,8 +4,8 @@ import it.gov.pagopa.pu.debtpositions.config.json.JsonConfig;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ErrorFieldDTO;
 import it.gov.pagopa.pu.debtpositions.exception.DebtPositionExceptionHandler;
 import it.gov.pagopa.pu.debtpositions.exception.transcoder.handler.ConstraintViolationExceptionMessageTranscoderTest;
-import it.gov.pagopa.pu.debtpositions.util.TestUtils;
-import it.gov.pagopa.pu.debtpositions.util.UtilitiesTest;
+import it.gov.pagopa.pu.debtpositions.utils.TestUtils;
+import it.gov.pagopa.pu.debtpositions.utils.UtilitiesTest;
 import jakarta.persistence.RollbackException;
 import jakarta.servlet.ServletException;
 import jakarta.validation.ConstraintViolationException;
@@ -15,7 +15,6 @@ import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.hc.client5.http.HttpHostConnectException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -79,7 +78,6 @@ public abstract class CommonExceptionHandlerTest {
   protected RequestMappingHandlerAdapter requestMappingHandlerAdapterSpy;
 
   @RestController
-  @Slf4j
   protected static class TestController {
     @PostMapping(value = "/test", produces = MediaType.APPLICATION_JSON_VALUE)
     public String testEndpoint(@RequestParam(DATA) String data, @Valid @RequestBody TestRequestBody body) {
@@ -88,7 +86,6 @@ public abstract class CommonExceptionHandlerTest {
   }
 
   @RestController
-  @Slf4j
   protected static class TestCrudController {
     @GetMapping(value = "/crud/installments/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     String testCrudEndpoint(@PathVariable("id") Long id) {
