@@ -1,9 +1,7 @@
 package it.gov.pagopa.pu.debtpositions.service.update;
 
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import it.gov.pagopa.pu.debtpositions.config.json.JsonConfig;
 import it.gov.pagopa.pu.debtpositions.connector.organization.service.OrganizationService;
 import it.gov.pagopa.pu.debtpositions.connector.workflow.service.WorkflowHubService;
 import it.gov.pagopa.pu.debtpositions.dto.WfExecutionParameters;
@@ -32,6 +30,8 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -102,9 +102,7 @@ class DebtPositionManageInstallmentsServiceImplTest {
   }
 
   @Spy
-  private ObjectMapper objectMapper = new ObjectMapper()
-    .registerModule(new JavaTimeModule())
-    .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+  private ObjectMapper objectMapper = new JsonConfig().objectMapperJackson3();
 
   @Test
   void givenDebtPositionInPaidStatusWhenManageThenException() {
@@ -378,7 +376,7 @@ class DebtPositionManageInstallmentsServiceImplTest {
 
     when(debtPositionServiceMock.getDebtPosition(debtPositionId)).thenReturn(debtPositionDTO);
 
-    doThrow(new com.fasterxml.jackson.databind.JsonMappingException(null, "Error"))
+    doThrow(JacksonException.wrapWithPath(new RuntimeException(), null))
       .when(objectMapper).writeValueAsString(Mockito.any());
 
     InstallmentCloningException exception = assertThrows(InstallmentCloningException.class,

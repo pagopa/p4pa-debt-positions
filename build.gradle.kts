@@ -82,7 +82,6 @@ val hibernateCoreVersion = "7.1.18.Final"
 val springCloudDepsVersion = "2026.0.0"
 
 // CVE Security dependencies
-val jackson2DatabindVersion = "2.22.3"
 val snappyJavaVersion = "1.1.10.9"
 val batikVersion = "1.17"
 val commonsIoVersion = "2.14.0"
@@ -146,7 +145,6 @@ dependencies {
   implementation("com.itextpdf:barcodes:$itextVersion")
 
   // CVE Security dependencies
-  implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
   implementation("org.xerial.snappy:snappy-java:$snappyJavaVersion")
   implementation("org.apache.xmlgraphics:batik-svgrasterizer:$batikVersion")
   implementation("org.apache.xmlgraphics:batik-bridge:$batikVersion")
