@@ -49,7 +49,7 @@ import org.springframework.util.StringUtils;
  * @author Seonwoo Jung
  * @since 1.10
  */
-// TODO: Remove me when https://github.com/spring-projects/spring-data-commons/pull/3514 will be resolved and released
+// TODO: Fix to handle List of enums in SpringDataRest exposed queries: remove me when https://github.com/spring-projects/spring-data-commons/pull/3514 will be resolved and released
 class ReflectionRepositoryInvoker implements RepositoryInvoker {
 
   private static final AnnotationAttribute PARAM_ANNOTATION = new AnnotationAttribute(Param.class);
