@@ -632,12 +632,17 @@
 </tr>
 <tr>
 <td><a href='https://github.com/hibernate/hibernate-models'>org.hibernate.models:hibernate-models</a></td>
-<td>1.0.1</td>
+<td>1.1.2</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>
-<td><a href='https://hibernate.org/orm/releases/7.1'>org.hibernate.orm:hibernate-core</a></td>
-<td>7.1.18.Final</td>
+<td><a href='https://hibernate.org/orm/releases/7.4'>org.hibernate.orm:hibernate-core</a></td>
+<td>7.4.15.Final</td>
+<td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
+</tr>
+<tr>
+<td><a href='https://hibernate.org/orm'>org.hibernate.orm:hibernate-platform</a></td>
+<td>7.4.15.Final</td>
 <td><a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache-2.0</a></td>
 </tr>
 <tr>

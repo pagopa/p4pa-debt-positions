@@ -76,9 +76,6 @@ val kafkaClientVersion = "4.4.0"
 val openHtmlToPdfVersion = "1.0.10"
 val itextVersion = "9.8.1"
 
-// Downgrading in order to handle List of enums in SpringDataRest exposed queries (see https://github.com/spring-projects/spring-data-commons/issues/3502)
-val hibernateCoreVersion = "7.1.18.Final"
-
 val springCloudDepsVersion = "2026.0.0"
 
 // CVE Security dependencies
@@ -102,7 +99,6 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("org.springframework.boot:spring-boot-starter-hateoas")
   implementation("org.springframework.boot:spring-boot-starter-data-rest")
-  implementation("org.hibernate.orm:hibernate-core:$hibernateCoreVersion")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
   implementation("org.springframework.boot:spring-boot-starter-cache")
   implementation("com.github.ben-manes.caffeine:caffeine:$caffeineVersion")

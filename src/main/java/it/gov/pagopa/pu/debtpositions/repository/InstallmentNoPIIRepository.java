@@ -66,7 +66,9 @@ public interface InstallmentNoPIIRepository extends JpaRepository<InstallmentNoP
         AND ((i.iud = :iud) OR (:iuv IS NOT NULL AND i.iuv = :iuv) OR (:nav IS NOT NULL AND i.nav = :nav))
     ) THEN true ELSE false END
     """)
-  boolean isInstallmentExists(Long orgId, String iud, String iuv, String nav, List<DebtPositionOrigin> debtPositionOrigins);
+  boolean isInstallmentExists(
+    @Parameter(required = true) Long orgId,
+    String iud, String iuv, String nav, List<DebtPositionOrigin> debtPositionOrigins);
 
   @Query(value = "SELECT i from InstallmentNoPII i " +
     "JOIN Transfer t ON i.installmentId = t.installmentId " +
@@ -108,7 +110,10 @@ public interface InstallmentNoPIIRepository extends JpaRepository<InstallmentNoP
     " where dp.organizationId = :organizationId" +
     "   and (:installmentStatuses is null or i.status in (:installmentStatuses))" +
     "   and i.iud = :iud")
-  List<InstallmentNoPII> getByOrganizationIdAndIudAndStatus(Long organizationId, String iud, List<InstallmentStatus> installmentStatuses);
+  List<InstallmentNoPII> getByOrganizationIdAndIudAndStatus(
+    @Parameter(required = true) Long organizationId,
+    @Parameter(required = true) String iud,
+    List<InstallmentStatus> installmentStatuses);
 
   @RestResource(exported = false)
   @Query(" select i" +
@@ -135,7 +140,9 @@ public interface InstallmentNoPIIRepository extends JpaRepository<InstallmentNoP
     "    on po.debtPositionId = dp.debtPositionId" +
     " where dp.organizationId = :organizationId" +
     "   and i.iud in :iuds")
-  List<InstallmentNoPII> findByOrganizationIdAndIuds(Long organizationId, Set<String> iuds);
+  List<InstallmentNoPII> findByOrganizationIdAndIuds(
+    @Parameter(required = true) Long organizationId,
+    @Parameter(required = true) Set<String> iuds);
 
   @Query(" select i" +
     "  from InstallmentNoPII i" +
