@@ -35,7 +35,7 @@ public interface ReceiptViewRepository extends Repository<ReceiptView, Long> {
     + "AND (cast(:paymentDateTimeFrom as date) IS NULL OR r.paymentDateTime >= :paymentDateTimeFrom) "
     + "AND (cast(:paymentDateTimeTo as date) IS NULL OR r.paymentDateTime <= :paymentDateTimeTo) "
     + "AND ((:fiscalCode IS NULL) OR (r.debtorFiscalCodeHash = :#{@dataCipherService.hash(#fiscalCode)})) "
-    + "AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.util.Constants).MIXED_DP_TYPE_ORG_CODE} ")
+    + "AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.utils.Constants).MIXED_DP_TYPE_ORG_CODE} ")
   Page<ReceiptView> findReceiptsByFilters(
     @Parameter(required = true) @Param("organizationId") Long organizationId,
     @RequestParam(required = false) @Param("receiptOrigins") List<ReceiptOriginType> receiptOrigins,

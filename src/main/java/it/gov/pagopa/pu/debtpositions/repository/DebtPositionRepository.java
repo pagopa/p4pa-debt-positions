@@ -252,9 +252,9 @@ public interface DebtPositionRepository extends JpaRepository<DebtPosition, Long
     JOIN dp.paymentOptions po
     JOIN po.installments i
     WHERE
-     dp.status IN (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).OPEN_DP_STATUSES})
+     dp.status IN (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).OPEN_DP_STATUSES})
      AND dp.organizationId IN :organizationIds
-     AND po.status IN (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).PAYABLE_PO_STATUSES})
+     AND po.status IN (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).PAYABLE_PO_STATUSES})
      AND i.status = 'UNPAID'
      AND i.debtorFiscalCodeHash = :#{@dataCipherService.hash(#debtorFiscalCode)}
      AND dp.debtPositionOrigin != 'SPONTANEOUS_MIXED'
@@ -287,8 +287,8 @@ public interface DebtPositionRepository extends JpaRepository<DebtPosition, Long
              FROM PaymentOption po
              JOIN po.installments i
              WHERE po.debtPositionId = dp.debtPositionId
-             AND po.status IN (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).PAYABLE_AND_EXPIRED_PO_STATUSES})
-             AND i.status IN (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).UNPAID_OR_PAID_INSTALLMENT_STATUSES})
+             AND po.status IN (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).PAYABLE_AND_EXPIRED_PO_STATUSES})
+             AND i.status IN (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).UNPAID_OR_PAID_INSTALLMENT_STATUSES})
              AND i.debtorFiscalCodeHash = :#{@dataCipherService.hash(#debtorFiscalCode)}
      )
   """)

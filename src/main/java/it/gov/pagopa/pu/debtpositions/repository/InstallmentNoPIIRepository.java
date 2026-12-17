@@ -113,7 +113,7 @@ public interface InstallmentNoPIIRepository extends JpaRepository<InstallmentNoP
   @RestResource(exported = false)
   @Query(" select i" +
     "  from InstallmentNoPII i" +
-    "   where i.status in (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).PAID_STATUSES})" +
+    "   where i.status in (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).PAID_STATUSES})" +
     "   and i.iun = :iun")
   List<InstallmentNoPII> findPaidByIun(@Param("iun") String iun);
 
@@ -161,7 +161,7 @@ public interface InstallmentNoPIIRepository extends JpaRepository<InstallmentNoP
     AND (i.iuv = :iuvOrNav OR i.nav = :iuvOrNav)
     AND ((:debtorFiscalCode is null) OR (i.debtorFiscalCodeHash = :#{@dataCipherService.hash(#debtorFiscalCode)} ))
     AND ((:organizationId is null) OR (dp.organizationId = :organizationId))
-    AND dp.debtPositionOrigin in (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).PRIMARY_ORG_DEBT_POSITION_ORIGINS_NO_MIXED})
+    AND dp.debtPositionOrigin in (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).PRIMARY_ORG_DEBT_POSITION_ORIGINS_NO_MIXED})
     """)
   List<InstallmentNoPII> findByIuvOrNav(
     @Parameter(required = true) @Param("iuvOrNav") String iuvOrNav,
@@ -175,7 +175,7 @@ public interface InstallmentNoPIIRepository extends JpaRepository<InstallmentNoP
     JOIN PaymentOption po on i.paymentOptionId = :paymentOptionId
     JOIN DebtPosition dp on po.debtPositionId = :debtPositionId
     WHERE i.debtorFiscalCodeHash = :#{@dataCipherService.hash(#debtorFiscalCode)}
-    AND i.status in (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).UNPAID_OR_PAID_INSTALLMENT_STATUSES})
+    AND i.status in (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).UNPAID_OR_PAID_INSTALLMENT_STATUSES})
     AND dp.organizationId = :organizationId
     """)
   List<InstallmentNoPII> findDebtorUnpaidOrPaidByDebtPositionIdAndPaymentOptionId(

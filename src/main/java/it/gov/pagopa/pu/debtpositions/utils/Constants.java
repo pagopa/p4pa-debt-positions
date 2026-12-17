@@ -21,7 +21,7 @@ public class Constants {
   public static final String UNKNOWN_STATION_ID = "UNKNOWN";
 
   public static final String UPDATE_AUDIT_FIELDS_SPEL = "updateDate = :#{T(java.time.LocalDateTime).now()}, " +
-    "updateOperatorExternalId = :#{T(it.gov.pagopa.pu.debtpositions.util.SecurityUtils).getCurrentUserExternalId()}, " +
-    "updateTraceId = :#{T(it.gov.pagopa.pu.debtpositions.util.Utilities).getTraceId()}";
+    "updateOperatorExternalId = :#{T(it.gov.pagopa.pu.debtpositions.utils.SecurityUtils).getCurrentUserExternalId()}, " +
+    "updateTraceId = :#{T(it.gov.pagopa.pu.debtpositions.utils.Utilities).getTraceId()}";
 }
 

@@ -45,7 +45,7 @@ public interface ReceiptDetailNoPIIViewRepository extends Repository<ReceiptDeta
     AND dptoo.operatorExternalUserId = :operatorExternalUserId
     AND dp.organizationId = :organizationId
     AND (:iud IS NULL OR i.iud = :iud)
-    AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.util.Constants).MIXED_DP_TYPE_ORG_CODE}
+    AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.utils.Constants).MIXED_DP_TYPE_ORG_CODE}
   """)
   List<ReceiptDetailNoPIIView> findReceiptDetailViewInner(
     @Parameter(required = true) @Param("receiptId") Long receiptId,
@@ -103,7 +103,7 @@ public interface ReceiptDetailNoPIIViewRepository extends Repository<ReceiptDeta
     WHERE r.receiptId = :receiptId
     AND dp.organizationId = :organizationId
     AND (:iud IS NULL OR i.iud = :iud)
-    AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.util.Constants).MIXED_DP_TYPE_ORG_CODE}
+    AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.utils.Constants).MIXED_DP_TYPE_ORG_CODE}
   """)
   List<ReceiptDetailNoPIIView> findReceiptDetailViewInner(
     @Parameter(required = true) @Param("receiptId") Long receiptId,

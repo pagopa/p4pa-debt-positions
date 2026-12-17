@@ -177,7 +177,7 @@ public interface DebtPositionTypeOrgRepository extends JpaRepository<DebtPositio
       LEFT JOIN DebtPosition dp ON dpto.debtPositionTypeOrgId = dp.debtPositionTypeOrgId
         AND dp.debtPositionOrigin = 'SPONTANEOUS'
         AND dp.organizationId = :organizationId
-        AND dp.status NOT IN (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).NOT_PAYABLE_DP_STATUSES})
+        AND dp.status NOT IN (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).NOT_PAYABLE_DP_STATUSES})
         AND dp.creationDate >= :creationDateFrom
         AND dp.creationDate <= :creationDateTo
       WHERE dpto.organizationId = :organizationId
