@@ -1,11 +1,11 @@
 package it.gov.pagopa.pu.debtpositions.connector.organization.service;
 
 import it.gov.pagopa.pu.debtpositions.exception.common.NotFoundException;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
 import it.gov.pagopa.pu.organization.dto.generated.OrganizationStationDTO;
 import org.springframework.stereotype.Service;
 
-import static it.gov.pagopa.pu.debtpositions.util.Constants.UNKNOWN_STATION_ID;
+import static it.gov.pagopa.pu.debtpositions.utils.Constants.UNKNOWN_STATION_ID;
 
 @Service
 public class OrganizationStationRetrieverServiceImpl implements OrganizationStationRetrieverService {

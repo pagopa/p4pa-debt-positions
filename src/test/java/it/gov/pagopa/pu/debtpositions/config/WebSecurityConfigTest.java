@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.debtpositions.config;
 
-import it.gov.pagopa.pu.debtpositions.util.SecurityUtils;
-import it.gov.pagopa.pu.debtpositions.util.SecurityUtilsTest;
+import it.gov.pagopa.pu.debtpositions.utils.SecurityUtils;
+import it.gov.pagopa.pu.debtpositions.utils.SecurityUtilsTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

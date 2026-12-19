@@ -18,7 +18,7 @@ import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static it.gov.pagopa.pu.debtpositions.util.Utilities.localDatetimeToOffsetDateTime;
+import static it.gov.pagopa.pu.debtpositions.utils.Utilities.localDatetimeToOffsetDateTime;
 
 @Service
 public class DebtPositionMapper {

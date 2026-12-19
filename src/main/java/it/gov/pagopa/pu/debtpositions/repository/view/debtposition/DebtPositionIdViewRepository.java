@@ -40,7 +40,7 @@ public interface DebtPositionIdViewRepository extends Repository<DebtPositionIdV
       JOIN i.transfers t
       JOIN DebtPositionTypeOrg dpto on d.debtPositionTypeOrgId = dpto.debtPositionTypeOrgId
     WHERE d.organizationId = :organizationId
-      AND dpto.debtPositionTypeId <> :#{T(it.gov.pagopa.pu.debtpositions.util.Constants).DEBT_POSITION_TYPE_MIXED}
+      AND dpto.debtPositionTypeId <> :#{T(it.gov.pagopa.pu.debtpositions.utils.Constants).DEBT_POSITION_TYPE_MIXED}
       AND d.debtPositionOrigin <> :#{T(it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionOrigin).SPONTANEOUS_MIXED}
       AND i.status IN :installmentStatuses
       AND (

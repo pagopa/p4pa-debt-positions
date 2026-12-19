@@ -8,10 +8,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static it.gov.pagopa.pu.debtpositions.util.TestUtils.checkNotNullFields;
-import static it.gov.pagopa.pu.debtpositions.util.TestUtils.reflectionEqualsByName;
-import static it.gov.pagopa.pu.debtpositions.util.faker.TransferFaker.buildTransfer;
-import static it.gov.pagopa.pu.debtpositions.util.faker.TransferFaker.buildTransferDTO;
+import static it.gov.pagopa.pu.debtpositions.utils.TestUtils.checkNotNullFields;
+import static it.gov.pagopa.pu.debtpositions.utils.TestUtils.reflectionEqualsByName;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.TransferFaker.buildTransfer;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.TransferFaker.buildTransferDTO;
 
 @ExtendWith(MockitoExtension.class)
 class TransferMapperTest {

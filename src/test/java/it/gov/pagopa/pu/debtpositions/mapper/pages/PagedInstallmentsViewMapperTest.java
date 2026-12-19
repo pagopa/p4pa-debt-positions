@@ -4,7 +4,7 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.PagedInstallmentsView;
 import it.gov.pagopa.pu.debtpositions.dto.view.InstallmentViewDTO;
 import it.gov.pagopa.pu.debtpositions.mapper.pii.view.InstallmentViewDTOMapper;
 import it.gov.pagopa.pu.debtpositions.model.view.installment.InstallmentViewNoPII;
-import it.gov.pagopa.pu.debtpositions.util.TestUtils;
+import it.gov.pagopa.pu.debtpositions.utils.TestUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

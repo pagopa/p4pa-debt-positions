@@ -5,11 +5,9 @@ import it.gov.pagopa.pu.debtpositions.connector.migration.mapper.MigrationErrorD
 import it.gov.pagopa.pu.migration.client.generated.DebtPositionTypeOrgOperatorsApi;
 import it.gov.pagopa.pu.migration.dto.generated.ErrorDTO;
 import it.gov.pagopa.pu.migration.generated.ApiClient;
-import it.gov.pagopa.pu.migration.generated.BaseApi;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Service
@@ -21,18 +19,14 @@ public class MigrationApisHolder {
 
   public MigrationApisHolder (
     MigrationApiClientConfig clientConfig,
-    RestTemplateBuilder restTemplateBuilder,
+    RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
-    RestTemplate restTemplate = restTemplateBuilder.build();
-    ApiClient apiClient = new ApiClient(restTemplate);
+    RestClient restClient = clientConfig.buildRestClient(restClientBuilder,
+      new HttpClientErrorJsonBodyHandler<>(jsonMapper, "MIGRATION", ErrorDTO.class, MigrationErrorDTOMapper::map));
+    ApiClient apiClient = new ApiClient(restClient);
     apiClient.setBasePath(clientConfig.getBaseUrl());
     apiClient.setBearerToken(bearerTokenHolder::get);
-    apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-    apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "MIGRATION", clientConfig.isPrintBodyWhenError(),
-      ErrorDTO.class, MigrationErrorDTOMapper::map)
-    );
 
     this.debtPositionTypeOrgOperatorsApi = new DebtPositionTypeOrgOperatorsApi(apiClient);
   }
@@ -46,7 +40,7 @@ public class MigrationApisHolder {
     return getApi(accessToken, debtPositionTypeOrgOperatorsApi);
   }
 
-  private <T extends BaseApi> T getApi(String accessToken, T api) {
+  private <T> T getApi(String accessToken, T api) {
     bearerTokenHolder.set(accessToken);
     return api;
   }

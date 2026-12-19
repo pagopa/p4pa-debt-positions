@@ -5,7 +5,7 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.RelateUserToDefaultDPTypeOrg
 import it.gov.pagopa.pu.debtpositions.model.DebtPositionTypeOrgOperators;
 import it.gov.pagopa.pu.debtpositions.service.DebtPositionTypeOrgOperatorsFacadeService;
 import it.gov.pagopa.pu.debtpositions.service.DefaultDpTypeOrgOperatorFacadeService;
-import it.gov.pagopa.pu.debtpositions.util.SecurityUtils;
+import it.gov.pagopa.pu.debtpositions.utils.SecurityUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

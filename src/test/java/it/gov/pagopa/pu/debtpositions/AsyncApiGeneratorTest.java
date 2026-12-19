@@ -1,6 +1,5 @@
 package it.gov.pagopa.pu.debtpositions;
 
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +8,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.MockMvcPrint;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.json.JsonAssert;
+import org.springframework.test.json.JsonComparator;
 import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -37,7 +36,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
   "springwolf.enabled=true",
   "springwolf.use-fqn=false",
 })
-@Slf4j
 class AsyncApiGeneratorTest {
 
   @Autowired
@@ -63,7 +61,7 @@ class AsyncApiGeneratorTest {
     if(Files.exists(asyncApiGeneratedPath)){
       String storedAsyncApi = Files.readString(asyncApiGeneratedPath);
       try {
-        JsonAssert.comparator(JsonCompareMode.STRICT).assertIsMatch(storedAsyncApi, asyncApiResult);
+        JsonComparator.of(JsonCompareMode.STRICT).assertIsMatch(storedAsyncApi, asyncApiResult);
         toStore=false;
       } catch (Throwable e){
         observedChanges = "\nObserved the following changes: " + e.getMessage();

@@ -6,8 +6,7 @@ import it.gov.pagopa.pu.debtpositions.model.InstallmentNoPII;
 import it.gov.pagopa.pu.debtpositions.model.PaymentOption;
 import it.gov.pagopa.pu.debtpositions.service.create.debtposition.DebtPositionProcessorService;
 import it.gov.pagopa.pu.debtpositions.service.statusalign.DebtPositionHierarchyStatusAlignerService;
-import it.gov.pagopa.pu.debtpositions.util.InstallmentUtils;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.TreeSet;
@@ -15,7 +14,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @Service
-@Slf4j
 public class OrdinaryPaidDPHierarchyUpdateService {
 
   private final DebtPositionProcessorService debtPositionProcessorService;

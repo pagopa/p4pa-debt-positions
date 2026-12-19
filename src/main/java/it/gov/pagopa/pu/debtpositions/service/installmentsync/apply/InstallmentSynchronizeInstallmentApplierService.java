@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.debtpositions.service.installmentsync.apply;
 
 import it.gov.pagopa.pu.debtpositions.dto.generated.*;
 import it.gov.pagopa.pu.debtpositions.exception.common.ConflictException;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import static it.gov.pagopa.pu.debtpositions.util.Utilities.checkImmutableField;
+import static it.gov.pagopa.pu.debtpositions.utils.Utilities.checkImmutableField;
 
 @Service
 public class InstallmentSynchronizeInstallmentApplierService {

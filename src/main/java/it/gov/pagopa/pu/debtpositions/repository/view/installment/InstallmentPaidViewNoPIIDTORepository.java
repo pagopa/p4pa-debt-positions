@@ -51,7 +51,7 @@ public interface InstallmentPaidViewNoPIIDTORepository extends Repository<Instal
     JOIN DebtPositionTypeOrgOperators dptoo ON dp.debtPositionTypeOrgId = dptoo.debtPositionTypeOrgId
     JOIN DebtPositionTypeOrg dpto ON dp.debtPositionTypeOrgId = dpto.debtPositionTypeOrgId
     WHERE
-      i.status in (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).PAID_STATUSES})
+      i.status in (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).PAID_STATUSES})
       AND dp.organizationId = :#{#filter.organizationId}
       AND (CAST(:#{#filter.paymentDateTime.from} AS STRING) IS NULL OR r.paymentDateTime >= :#{#filter.paymentDateTime.from})
       AND (CAST(:#{#filter.paymentDateTime.to} AS STRING) IS NULL OR r.paymentDateTime <= :#{#filter.paymentDateTime.to})
@@ -60,7 +60,7 @@ public interface InstallmentPaidViewNoPIIDTORepository extends Repository<Instal
       AND dptoo.operatorExternalUserId = :#{#filter.operatorExternalUserId}
       AND (:#{#filter.debtPositionTypeOrgId} IS NULL OR dptoo.debtPositionTypeOrgId = :#{#filter.debtPositionTypeOrgId})
       AND (:#{#filter.debtPositionOrigins} IS NULL OR dp.debtPositionOrigin IN :#{#filter.debtPositionOrigins})
-      AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.util.Constants).MIXED_DP_TYPE_ORG_CODE}
+      AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.utils.Constants).MIXED_DP_TYPE_ORG_CODE}
   """
   )
   Page<InstallmentPaidViewNoPII> findInstallmentPaidViewNoPIIDTO(
@@ -105,7 +105,7 @@ public interface InstallmentPaidViewNoPIIDTORepository extends Repository<Instal
     JOIN Transfer t ON i.installmentId = t.installmentId
     JOIN DebtPositionTypeOrg dpto ON dp.debtPositionTypeOrgId = dpto.debtPositionTypeOrgId
     WHERE
-      i.status in (:#{T(it.gov.pagopa.pu.debtpositions.util.InstallmentUtils).PAID_STATUSES})
+      i.status in (:#{T(it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils).PAID_STATUSES})
       AND dp.organizationId = :#{#filter.organizationId}
       AND (CAST(:#{#filter.paymentDateTime.from} AS STRING) IS NULL OR r.paymentDateTime >= :#{#filter.paymentDateTime.from})
       AND (CAST(:#{#filter.paymentDateTime.to} AS STRING) IS NULL OR r.paymentDateTime <= :#{#filter.paymentDateTime.to})
@@ -113,7 +113,7 @@ public interface InstallmentPaidViewNoPIIDTORepository extends Repository<Instal
       AND (CAST(:#{#filter.installmentUpdateDateTime.to} AS STRING) IS NULL OR i.updateDate <= :#{#filter.installmentUpdateDateTime.to})
       AND (:#{#filter.debtPositionTypeOrgId} IS NULL OR dpto.debtPositionTypeOrgId = :#{#filter.debtPositionTypeOrgId})
       AND (:#{#filter.debtPositionOrigins} IS NULL OR dp.debtPositionOrigin IN :#{#filter.debtPositionOrigins})
-      AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.util.Constants).MIXED_DP_TYPE_ORG_CODE}
+      AND dpto.code <> :#{T(it.gov.pagopa.pu.debtpositions.utils.Constants).MIXED_DP_TYPE_ORG_CODE}
   """
   )
   Page<InstallmentPaidViewNoPII> findInstallmentPaidViewNoPIIDTOWithoutOperator(
