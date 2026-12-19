@@ -1,9 +1,9 @@
 package it.gov.pagopa.pu.debtpositions.connector;
 
-import it.gov.pagopa.pu.ciebatch.config.rest.ApiClientConfig;
-import it.gov.pagopa.pu.ciebatch.config.rest.BodyPrinterWhenErrorInterceptor;
-import it.gov.pagopa.pu.ciebatch.config.rest.HttpClientErrorJsonBodyHandler;
-import it.gov.pagopa.pu.ciebatch.exception.common.RestInvokeNotFoundException;
+import it.gov.pagopa.pu.debtpositions.config.rest.ApiClientConfig;
+import it.gov.pagopa.pu.debtpositions.config.rest.BodyPrinterWhenErrorInterceptor;
+import it.gov.pagopa.pu.debtpositions.config.rest.HttpClientErrorJsonBodyHandler;
+import it.gov.pagopa.pu.debtpositions.exception.common.RestInvokeNotFoundException;
 import org.junit.jupiter.api.Assertions;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;

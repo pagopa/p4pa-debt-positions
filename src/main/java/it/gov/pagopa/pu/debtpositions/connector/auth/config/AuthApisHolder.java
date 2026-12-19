@@ -5,7 +5,6 @@ import it.gov.pagopa.pu.auth.client.generated.AuthzApi;
 import it.gov.pagopa.pu.auth.dto.generated.AuthErrorDTO;
 import it.gov.pagopa.pu.auth.generated.ApiClient;
 import it.gov.pagopa.pu.debtpositions.config.rest.HttpClientErrorJsonBodyHandler;
-import it.gov.pagopa.pu.debtpositions.config.rest.RestTemplateConfig;
 import it.gov.pagopa.pu.debtpositions.connector.auth.mapper.AuthErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Service;
@@ -25,18 +24,11 @@ public class AuthApisHolder {
     RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
-    RestTemplate restTemplate = restTemplateBuilder.build();
-    ApiClient apiClient = new ApiClient(restTemplate);
+    RestClient restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "AUTH",
+      AuthErrorDTO.class, AuthErrorDTOMapper::map));
+    ApiClient apiClient = new ApiClient(restClient);
     apiClient.setBasePath(clientConfig.getBaseUrl());
     apiClient.setBearerToken(bearerTokenHolder::get);
-    apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-    apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-    if (clientConfig.isPrintBodyWhenError()) {
-      restTemplate.setErrorHandler(RestTemplateConfig.bodyPrinterWhenError("AUTH"));
-    }
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "AUTH", clientConfig.isPrintBodyWhenError(),
-      AuthErrorDTO.class, AuthErrorDTOMapper::map)
-    );
 
     this.authnApi = new AuthnApi(apiClient);
     this.authzApi = new AuthzApi(apiClient);
