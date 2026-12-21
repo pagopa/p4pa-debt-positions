@@ -7,7 +7,7 @@ import java.util.*
 
 plugins {
   java
-  id("org.springframework.boot") version "4.2.0"
+  id("org.springframework.boot") version "4.2.1"
   id("io.spring.dependency-management") version "1.1.7"
   jacoco
   id("org.sonarqube") version "7.6.0.18749"
@@ -62,19 +62,19 @@ val springDocOpenApiVersion = "3.3.0"
 val openApiToolsVersion = "0.2.13"
 val springWolfAsyncApiVersion = "3.0.0"
 val springWolfUiAsyncApiVersion = "3.0.0"
-val micrometerOtelBridgeVersion = "1.8.0"
-val micrometerPrometheusVersion = "1.18.0"
+val micrometerOtelBridgeVersion = "1.8.1"
+val micrometerPrometheusVersion = "1.18.1"
 val postgresJdbcVersion = "42.7.15"
 val bouncycastleVersion = "1.87"
 val mapStructVersion = "1.6.3"
 val podamVersion = "8.0.2.RELEASE"
 val caffeineVersion = "3.3.1"
-val httpClientVersion = "5.6.6"
+val httpClientVersion = "5.7"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
 val openHtmlToPdfVersion = "1.0.10"
-val itextVersion = "9.8.1"
+val itextVersion = "9.8.2"
 
 val springCloudDepsVersion = "2026.0.0"
 
