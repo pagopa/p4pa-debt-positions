@@ -50,6 +50,7 @@ import org.springframework.util.StringUtils;
  * @since 1.10
  */
 // TODO: Fix to handle List of enums in SpringDataRest exposed queries: remove me when https://github.com/spring-projects/spring-data-commons/pull/3514 will be resolved and released
+// Tested through debt-position postman collection (05_misc/05_SpringDataResttestEnumListConversion)
 class ReflectionRepositoryInvoker implements RepositoryInvoker {
 
   private static final AnnotationAttribute PARAM_ANNOTATION = new AnnotationAttribute(Param.class);
