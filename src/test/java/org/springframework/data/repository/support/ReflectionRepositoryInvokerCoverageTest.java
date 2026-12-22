@@ -21,6 +21,7 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@SuppressWarnings("squid:S2699") // Tests without assertions are allowed here since we only want to cover the code paths of the invoker.
 class ReflectionRepositoryInvokerCoverageTest {
 
   @Test
