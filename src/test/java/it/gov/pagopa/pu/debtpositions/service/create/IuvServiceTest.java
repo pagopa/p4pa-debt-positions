@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.debtpositions.service.create;
 
 import it.gov.pagopa.pu.debtpositions.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.debtpositions.util.faker.OrganizationFaker;
+import it.gov.pagopa.pu.debtpositions.utils.faker.OrganizationFaker;
 import it.gov.pagopa.pu.organization.dto.generated.Broker;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.organization.dto.generated.OrganizationStationDTO;

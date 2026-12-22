@@ -15,8 +15,8 @@ import it.gov.pagopa.pu.debtpositions.service.create.receipt.mixed.MixedDpPaymen
 import it.gov.pagopa.pu.debtpositions.service.create.receipt.primaryorg.PrimaryOrgInstallmentRetrieverService;
 import it.gov.pagopa.pu.debtpositions.service.create.receipt.primaryorg.PrimaryOrgPaymentHandlerService;
 import it.gov.pagopa.pu.debtpositions.service.create.receipt.secondaryorg.SecondaryOrgPaymentHandlerService;
-import it.gov.pagopa.pu.debtpositions.util.Constants;
-import it.gov.pagopa.pu.debtpositions.util.TestUtils;
+import it.gov.pagopa.pu.debtpositions.utils.Constants;
+import it.gov.pagopa.pu.debtpositions.utils.TestUtils;
 import it.gov.pagopa.pu.organization.dto.generated.Broker;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import org.junit.jupiter.api.AfterEach;

@@ -4,7 +4,7 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.RelateUserToDefaultDPTypeOrg
 import it.gov.pagopa.pu.debtpositions.model.DebtPositionTypeOrgOperators;
 import it.gov.pagopa.pu.debtpositions.service.DebtPositionTypeOrgOperatorsFacadeService;
 import it.gov.pagopa.pu.debtpositions.service.DefaultDpTypeOrgOperatorFacadeService;
-import it.gov.pagopa.pu.debtpositions.util.SecurityUtilsTest;
+import it.gov.pagopa.pu.debtpositions.utils.SecurityUtilsTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

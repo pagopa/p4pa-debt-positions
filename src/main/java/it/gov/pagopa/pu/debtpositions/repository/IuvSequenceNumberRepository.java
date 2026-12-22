@@ -1,8 +1,8 @@
 package it.gov.pagopa.pu.debtpositions.repository;
 
 import it.gov.pagopa.pu.debtpositions.model.IuvSequenceNumber;
-import it.gov.pagopa.pu.debtpositions.util.SecurityUtils;
-import it.gov.pagopa.pu.debtpositions.util.Utilities;
+import it.gov.pagopa.pu.debtpositions.utils.SecurityUtils;
+import it.gov.pagopa.pu.debtpositions.utils.Utilities;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;

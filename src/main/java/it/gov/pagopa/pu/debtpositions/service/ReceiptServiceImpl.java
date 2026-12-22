@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 
-import static it.gov.pagopa.pu.debtpositions.util.SecurityUtils.SYSTEM_USERID_PREFIX;
+import static it.gov.pagopa.pu.debtpositions.utils.SecurityUtils.SYSTEM_USERID_PREFIX;
 
 @Service
 public class ReceiptServiceImpl implements ReceiptService {

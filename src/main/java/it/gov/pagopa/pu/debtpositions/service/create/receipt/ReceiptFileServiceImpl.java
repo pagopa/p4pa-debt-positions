@@ -9,11 +9,10 @@ import it.gov.pagopa.pu.debtpositions.exception.common.NotFoundException;
 import it.gov.pagopa.pu.debtpositions.model.Transfer;
 import it.gov.pagopa.pu.debtpositions.repository.TransferRepository;
 import it.gov.pagopa.pu.debtpositions.service.ReceiptService;
-import it.gov.pagopa.pu.debtpositions.util.*;
+import it.gov.pagopa.pu.debtpositions.utils.*;
 import it.gov.pagopa.pu.organization.dto.generated.Broker;
 import it.gov.pagopa.pu.organization.dto.generated.BrokerConfiguration;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.stereotype.Service;
@@ -27,7 +26,6 @@ import java.util.Locale;
 import java.util.Map;
 
 @Service
-@Slf4j
 public class ReceiptFileServiceImpl implements ReceiptFileService {
   public static final String RECEIPT_LOGO = "logo";
   public static final String RECEIPT_ORG_NAME = "orgName";

@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.debtpositions.exception.transcoder.handler;
 
 import it.gov.pagopa.pu.debtpositions.dto.generated.ErrorFieldDTO;
 import it.gov.pagopa.pu.debtpositions.exception.transcoder.ExceptionMessageTranscoded;
-import it.gov.pagopa.pu.debtpositions.util.TestUtils;
+import it.gov.pagopa.pu.debtpositions.utils.TestUtils;
 import jakarta.validation.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;

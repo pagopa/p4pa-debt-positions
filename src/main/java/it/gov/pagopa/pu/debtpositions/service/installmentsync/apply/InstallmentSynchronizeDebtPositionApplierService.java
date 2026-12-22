@@ -4,13 +4,13 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ErrorFieldDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentSynchronizeDTO;
 import it.gov.pagopa.pu.debtpositions.exception.common.ConflictException;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static it.gov.pagopa.pu.debtpositions.util.Utilities.checkImmutableField;
+import static it.gov.pagopa.pu.debtpositions.utils.Utilities.checkImmutableField;
 
 @Service
 public class InstallmentSynchronizeDebtPositionApplierService {

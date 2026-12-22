@@ -12,7 +12,7 @@ import it.gov.pagopa.pu.debtpositions.model.*;
 import it.gov.pagopa.pu.debtpositions.repository.DebtPositionTypeOrgRepository;
 import it.gov.pagopa.pu.debtpositions.service.BalanceResolverService;
 import it.gov.pagopa.pu.debtpositions.service.create.debtposition.DebtPositionProcessorService;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
-import static it.gov.pagopa.pu.debtpositions.util.Constants.UNKNOWN_STATION_ID;
+import static it.gov.pagopa.pu.debtpositions.utils.Constants.UNKNOWN_STATION_ID;
 
 @Service
 public class TechnicalMixedDebtPositionMapper {

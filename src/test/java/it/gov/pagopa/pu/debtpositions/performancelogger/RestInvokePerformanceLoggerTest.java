@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.debtpositions.performancelogger;
 
-import it.gov.pagopa.pu.debtpositions.util.MemoryAppender;
-import it.gov.pagopa.pu.debtpositions.util.UtilitiesTest;
+import it.gov.pagopa.pu.debtpositions.utils.MemoryAppender;
+import it.gov.pagopa.pu.debtpositions.utils.UtilitiesTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

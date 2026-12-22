@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.debtpositions.config;
 
 import it.gov.pagopa.pu.debtpositions.model.BaseEntity;
-import it.gov.pagopa.pu.debtpositions.util.UtilitiesTest;
+import it.gov.pagopa.pu.debtpositions.utils.UtilitiesTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

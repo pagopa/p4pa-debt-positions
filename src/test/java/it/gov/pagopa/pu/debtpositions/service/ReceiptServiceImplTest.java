@@ -6,7 +6,7 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptDetailDTO;
 import it.gov.pagopa.pu.debtpositions.repository.pii.ReceiptPIIRepository;
 import it.gov.pagopa.pu.debtpositions.repository.view.receipt.ReceiptArchivingPIIViewRepository;
 import it.gov.pagopa.pu.debtpositions.repository.view.receipt.ReceiptDetailPIIViewRepository;
-import it.gov.pagopa.pu.debtpositions.util.TestUtils;
+import it.gov.pagopa.pu.debtpositions.utils.TestUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -21,7 +21,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 
-import static it.gov.pagopa.pu.debtpositions.util.SecurityUtils.SYSTEM_USERID_PREFIX;
+import static it.gov.pagopa.pu.debtpositions.utils.SecurityUtils.SYSTEM_USERID_PREFIX;
 
 @ExtendWith(MockitoExtension.class)
 class ReceiptServiceImplTest {

@@ -8,7 +8,7 @@ import it.gov.pagopa.pu.debtpositions.exception.common.NotFoundException;
 import it.gov.pagopa.pu.debtpositions.model.SpontaneousForm;
 import it.gov.pagopa.pu.debtpositions.repository.DebtPositionTypeOrgRepository;
 import it.gov.pagopa.pu.debtpositions.repository.SpontaneousFormRepository;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Objects;
 
-import static it.gov.pagopa.pu.debtpositions.util.Utilities.checkImmutableField;
+import static it.gov.pagopa.pu.debtpositions.utils.Utilities.checkImmutableField;
 
 @Service
 public class SpontaneousFormServiceImpl implements SpontaneousFormService {

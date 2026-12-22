@@ -4,15 +4,15 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionOrigin;
 import it.gov.pagopa.pu.debtpositions.exception.common.InvalidValueException;
 import it.gov.pagopa.pu.debtpositions.exception.common.NotFoundException;
 import it.gov.pagopa.pu.debtpositions.repository.DebtPositionTypeRepository;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.regex.Matcher;
 
-import static it.gov.pagopa.pu.debtpositions.util.CategoryUtils.LEGACY_PAYMENT_METADATA_REGEX_PATTERN;
-import static it.gov.pagopa.pu.debtpositions.util.CategoryUtils.formatCategoryTransferFromTaxonomyCode;
+import static it.gov.pagopa.pu.debtpositions.utils.CategoryUtils.LEGACY_PAYMENT_METADATA_REGEX_PATTERN;
+import static it.gov.pagopa.pu.debtpositions.utils.CategoryUtils.formatCategoryTransferFromTaxonomyCode;
 
 @Slf4j
 @Service
