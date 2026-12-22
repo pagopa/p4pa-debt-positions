@@ -32,9 +32,9 @@ import it.gov.pagopa.pu.debtpositions.repository.view.installment.InstallmentDet
 import it.gov.pagopa.pu.debtpositions.repository.view.installment.InstallmentViewPIIRepository;
 import it.gov.pagopa.pu.debtpositions.repository.view.installment.InstallmentPaidViewPIIViewRepository;
 import it.gov.pagopa.pu.debtpositions.service.update.DebtPositionUpdateInstallmentService;
-import it.gov.pagopa.pu.debtpositions.util.Constants;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.debtpositions.util.InstallmentUtils;
+import it.gov.pagopa.pu.debtpositions.utils.Constants;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils;
 import it.gov.pagopa.pu.workflowhub.dto.generated.WorkflowCreatedDTO;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

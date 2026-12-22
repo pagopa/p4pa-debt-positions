@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "72824602-e39d-46a7-97ea-a2bf80b52e6d",
+    "_postman_id": "2146f916-e47d-4590-95ec-56a31db7dc15",
     "name": "p4pa-debt-positions-E2E.postman_collection",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "15747968",
-    "_collection_link": "https://go.postman.co/collection/15747968-72824602-e39d-46a7-97ea-a2bf80b52e6d?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/15747968-2146f916-e47d-4590-95ec-56a31db7dc15?source=collection_link"
   },
   "item": [
     {
@@ -849,6 +849,86 @@
                 {
                   "key": "debtPositionTypeOrgId",
                   "value": "{{createdDebtPositionTypeOrgId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05_misc",
+      "item": [
+        {
+          "name": "05_SpringDataResttestEnumListConversion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm=instrumentPmMethod(pm);",
+                  "",
+                  "pm.test(\"DebtPosition - 05_SpringDataResttestEnumListConversion - Responses with 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{debtPositionBaseUrl}}/crud/debt-position-id-view/search/getDebtPositionIdsByIbansAndDptoId?organizationId={{organizationId}}&iban=IBAN&syncError=false&installmentStatuses=TO_SYNC&installmentStatuses=REPORTED&page=0&size=20",
+              "host": [
+                "{{debtPositionBaseUrl}}"
+              ],
+              "path": [
+                "crud",
+                "debt-position-id-view",
+                "search",
+                "getDebtPositionIdsByIbansAndDptoId"
+              ],
+              "query": [
+                {
+                  "key": "organizationId",
+                  "value": "{{organizationId}}"
+                },
+                {
+                  "key": "iban",
+                  "value": "IBAN"
+                },
+                {
+                  "key": "syncError",
+                  "value": "false"
+                },
+                {
+                  "key": "installmentStatuses",
+                  "value": "TO_SYNC"
+                },
+                {
+                  "key": "installmentStatuses",
+                  "value": "REPORTED"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
                 }
               ]
             }

@@ -14,7 +14,7 @@ import java.util.TreeSet;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
-import static it.gov.pagopa.pu.debtpositions.util.Utilities.localDatetimeToOffsetDateTime;
+import static it.gov.pagopa.pu.debtpositions.utils.Utilities.localDatetimeToOffsetDateTime;
 
 @Service
 public class PaymentOptionMapper {

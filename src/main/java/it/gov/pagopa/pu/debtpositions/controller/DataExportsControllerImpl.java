@@ -11,8 +11,8 @@ import it.gov.pagopa.pu.debtpositions.exception.custom.InvalidDateTimeIntervalEx
 import it.gov.pagopa.pu.debtpositions.exception.custom.InvalidParamException;
 import it.gov.pagopa.pu.debtpositions.service.InstallmentService;
 import it.gov.pagopa.pu.debtpositions.service.ReceiptService;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.debtpositions.util.Utilities;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.Utilities;
 import java.time.OffsetDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;

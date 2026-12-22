@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.debtpositions.service.statusalign.paymentoption;
 
-import static it.gov.pagopa.pu.debtpositions.util.faker.PaymentOptionFaker.buildPaymentOption;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.PaymentOptionFaker.buildPaymentOption;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 

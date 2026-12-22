@@ -19,10 +19,10 @@ import it.gov.pagopa.pu.debtpositions.service.create.IuvService;
 import it.gov.pagopa.pu.debtpositions.service.create.ValidateDebtPositionService;
 import it.gov.pagopa.pu.debtpositions.service.statusalign.DebtPositionHierarchyStatusAlignerService;
 import it.gov.pagopa.pu.debtpositions.service.sync.DebtPositionSyncService;
-import it.gov.pagopa.pu.debtpositions.util.Constants;
-import it.gov.pagopa.pu.debtpositions.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.debtpositions.util.InstallmentUtils;
-import it.gov.pagopa.pu.debtpositions.util.Utilities;
+import it.gov.pagopa.pu.debtpositions.utils.Constants;
+import it.gov.pagopa.pu.debtpositions.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.debtpositions.utils.InstallmentUtils;
+import it.gov.pagopa.pu.debtpositions.utils.Utilities;
 import it.gov.pagopa.pu.organization.dto.generated.Broker;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.organization.dto.generated.OrganizationStationDTO;
@@ -42,7 +42,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-import static it.gov.pagopa.pu.debtpositions.util.Utilities.getRandomicUUID;
+import static it.gov.pagopa.pu.debtpositions.utils.Utilities.getRandomicUUID;
 
 @Service
 @Primary

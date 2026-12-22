@@ -4,7 +4,7 @@ import it.gov.pagopa.pu.common.pii.citizen.service.PersonalDataService;
 import it.gov.pagopa.pu.common.pii.dto.Full2PIIDTO;
 import it.gov.pagopa.pu.common.pii.dto.No2PIIDTO;
 import it.gov.pagopa.pu.common.pii.dto.PIIDTO;
-import it.gov.pagopa.pu.debtpositions.util.TestUtils;
+import it.gov.pagopa.pu.debtpositions.utils.TestUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;

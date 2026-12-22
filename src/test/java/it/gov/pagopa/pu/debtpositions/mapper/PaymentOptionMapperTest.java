@@ -14,12 +14,12 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.util.Pair;
 
-import static it.gov.pagopa.pu.debtpositions.util.TestUtils.checkNotNullFields;
-import static it.gov.pagopa.pu.debtpositions.util.TestUtils.reflectionEqualsByName;
-import static it.gov.pagopa.pu.debtpositions.util.faker.InstallmentFaker.buildInstallmentNoPII;
-import static it.gov.pagopa.pu.debtpositions.util.faker.InstallmentFaker.buildInstallmentPIIDTO;
-import static it.gov.pagopa.pu.debtpositions.util.faker.PaymentOptionFaker.buildPaymentOption;
-import static it.gov.pagopa.pu.debtpositions.util.faker.PaymentOptionFaker.buildPaymentOptionDTO;
+import static it.gov.pagopa.pu.debtpositions.utils.TestUtils.checkNotNullFields;
+import static it.gov.pagopa.pu.debtpositions.utils.TestUtils.reflectionEqualsByName;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.InstallmentFaker.buildInstallmentNoPII;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.InstallmentFaker.buildInstallmentPIIDTO;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.PaymentOptionFaker.buildPaymentOption;
+import static it.gov.pagopa.pu.debtpositions.utils.faker.PaymentOptionFaker.buildPaymentOptionDTO;
 
 @ExtendWith(MockitoExtension.class)
 class PaymentOptionMapperTest {
