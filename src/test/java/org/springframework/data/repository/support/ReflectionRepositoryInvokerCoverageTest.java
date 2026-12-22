@@ -21,7 +21,7 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-@SuppressWarnings("squid:S2699") // Tests without assertions are allowed here since we only want to cover the code paths of the invoker.
+@SuppressWarnings({"squid:S2699", "SameParameterValue"}) // Tests without assertions are allowed here since we only want to cover the code paths of the invoker.
 class ReflectionRepositoryInvokerCoverageTest {
 
   @Test
@@ -110,6 +110,7 @@ class ReflectionRepositoryInvokerCoverageTest {
     return FixtureRepository.class.getMethod(name, parameterTypes);
   }
 
+  @SuppressWarnings({"unused", "squid:S1186"})
   public static class FixtureRepository {
 
     public List<String> findAll() {
