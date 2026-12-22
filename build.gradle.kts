@@ -84,13 +84,8 @@ val batikVersion = "1.17"
 val commonsIoVersion = "2.14.0"
 val lz4JavaVersion = "1.11.4"
 
-dependencyManagement {
-  imports {
-    mavenBom("org.springframework.cloud:spring-cloud-dependencies:$springCloudDepsVersion")
-  }
-}
-
 dependencies {
+  implementation(platform("org.springframework.cloud:spring-cloud-dependencies:$springCloudDepsVersion"))
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
   implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
   implementation("org.springframework.boot:spring-boot-starter-restclient")
